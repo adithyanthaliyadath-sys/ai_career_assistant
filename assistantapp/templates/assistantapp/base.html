@@ -1,0 +1,95 @@
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Resume Intelligence</title>
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- AOS Animation -->
+    <link
+        href="https://unpkg.com/aos@2.3.1/dist/aos.css"
+        rel="stylesheet"
+    />
+    </head>
+
+<body class="bg-gray-950 text-white min-h-screen overflow-x-hidden">
+
+    <!-- BACKGROUND EFFECT -->
+
+    <div class="fixed inset-0 -z-10">
+
+        <div class="absolute top-0 left-0 w-96 h-96 bg-cyan-500/10 blur-3xl rounded-full"></div>
+
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-purple-500/10 blur-3xl rounded-full"></div>
+
+    </div>
+
+
+    <!-- NAVBAR -->
+
+    <nav class="sticky top-0 z-50 bg-gray-950/80 backdrop-blur-xl border-b border-gray-800">
+
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+
+            <h1 class="text-3xl font-black text-cyan-400">
+                AI Resume Intelligence
+            </h1>
+
+            <div class="flex gap-4 items-center">
+
+                <a href="/"
+                   class="hover:text-cyan-400 transition duration-300">
+                    Home
+                </a>
+
+                <a href="/upload/"
+                   class="bg-cyan-500 hover:bg-cyan-600 px-5 py-2 rounded-xl font-semibold transition duration-300 hover:scale-105">
+                    Upload Resume
+                </a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="max-w-7xl mx-auto px-6 py-10">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="border-t border-gray-800 mt-20 py-8 text-center text-gray-500">
+
+        AI Resume Intelligence Platform • Django + Offline AI
+
+    </footer>
+
+
+    <!-- AOS JS -->
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,99 @@
+{% extends 'assistantapp/base.html' %}
+
+{% block content %}
+
+<div class="h-[85vh] flex flex-col bg-gray-900 rounded-3xl border border-gray-800 overflow-hidden shadow-2xl">
+
+    <!-- HEADER -->
+
+    <div class="border-b border-gray-800 p-6 bg-gray-950">
+
+        <h1 class="text-3xl font-black text-cyan-400">
+            AI Resume Chat
+        </h1>
+
+        <p class="text-gray-400 mt-2">
+            Ask questions about your resume.
+        </p>
+
+    </div>
+ <!-- CHAT AREA -->
+
+    <div id="chat-area"
+         class="flex-1 overflow-y-auto p-8 space-y-6">
+
+        <div class="flex">
+
+            <div class="bg-gray-800 p-5 rounded-2xl max-w-2xl shadow-lg">
+
+                👋 Welcome! Ask anything about your resume.
+
+            </div>
+
+        </div>
+
+
+        {% if question %}
+
+        <div class="flex justify-end">
+
+            <div class="bg-cyan-500 p-5 rounded-2xl max-w-2xl shadow-lg">
+
+                {{ question }}
+
+            </div>
+
+        </div>
+
+        {% endif %}
+ {% if response %}
+
+        <div class="flex">
+
+            <div class="bg-gray-800 p-5 rounded-2xl max-w-3xl shadow-lg">
+
+                {{ response }}
+
+            </div>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- INPUT -->
+
+    <form method="POST"
+          class="border-t border-gray-800 bg-gray-950 p-5 flex gap-4">
+
+        {% csrf_token %}
+
+        <input
+            type="text"
+            name="question"
+            placeholder="Ask about projects, skills, certifications..."
+            class="flex-1 bg-gray-800 border border-gray-700 rounded-2xl px-5 py-4 outline-none focus:border-cyan-400"
+            required>
+             <button
+            type="submit"
+            class="bg-cyan-500 hover:bg-cyan-600 px-8 rounded-2xl font-bold transition duration-300 hover:scale-105">
+
+            Send
+
+        </button>
+
+    </form>
+
+</div>
+
+
+<script>
+
+    const area = document.getElementById('chat-area');
+    area.scrollTop = area.scrollHeight;
+
+</script>
+
+{% endblock %}

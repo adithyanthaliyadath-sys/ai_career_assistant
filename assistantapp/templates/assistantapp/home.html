@@ -1,0 +1,93 @@
+{% extends 'assistantapp/base.html' %}
+
+{% block content %}
+
+<section class="min-h-[80vh] flex items-center justify-center text-center">
+
+    <div data-aos="fade-up">
+
+        <h1 class="text-7xl md:text-8xl font-black leading-tight mb-8">
+
+            <span class="text-cyan-400">AI Resume</span>
+            <br>
+            Intelligence Platform
+
+        </h1>
+
+        <p class="text-gray-400 text-2xl max-w-3xl mx-auto mb-10 leading-relaxed">
+
+            Upload resumes, analyze ATS score,
+            chat with AI, and receive intelligent job recommendations.
+
+        </p>
+<div class="flex flex-wrap justify-center gap-6">
+
+            <a href="/upload/"
+               class="bg-cyan-500 hover:bg-cyan-600 px-10 py-5 rounded-2xl text-xl font-bold transition duration-300 hover:scale-105 shadow-2xl shadow-cyan-500/30">
+
+                Upload Resume
+
+            </a>
+
+            <a href="#features"
+               class="border border-gray-700 hover:border-cyan-400 px-10 py-5 rounded-2xl text-xl font-bold transition duration-300">
+
+                Explore Features
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- FEATURES -->
+
+<section id="features" class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-20">
+
+    <div
+        data-aos="fade-up"
+        class="bg-gray-900 border border-gray-800 rounded-3xl p-10 hover:-translate-y-2 transition duration-300 shadow-2xl">
+
+        <h2 class="text-3xl font-bold text-cyan-400 mb-5">
+            ATS Analysis
+        </h2>
+
+        <p class="text-gray-400 leading-relaxed">
+            Analyze resume quality and optimize for recruiter systems.
+        </p>
+
+    </div>
+<div
+        data-aos="fade-up"
+        data-aos-delay="150"
+        class="bg-gray-900 border border-gray-800 rounded-3xl p-10 hover:-translate-y-2 transition duration-300 shadow-2xl">
+
+        <h2 class="text-3xl font-bold text-purple-400 mb-5">
+            AI Resume Chat
+        </h2>
+
+        <p class="text-gray-400 leading-relaxed">
+            Ask intelligent questions about your resume instantly.
+        </p>
+
+    </div>
+
+
+    <div
+        data-aos="fade-up"
+        data-aos-delay="300"
+        class="bg-gray-900 border border-gray-800 rounded-3xl p-10 hover:-translate-y-2 transition duration-300 shadow-2xl">
+
+        <h2 class="text-3xl font-bold text-emerald-400 mb-5">
+            Job Matching
+        </h2>
+        <p class="text-gray-400 leading-relaxed">
+            Receive role recommendations based on resume skills.
+        </p>
+
+    </div>
+
+</section>
+
+{% endblock %}

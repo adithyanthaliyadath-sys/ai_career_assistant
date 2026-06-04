@@ -1,0 +1,76 @@
+{% extends 'assistantapp/base.html' %}
+
+{% block content %}
+
+<div class="max-w-3xl mx-auto mt-10">
+
+    <div
+        data-aos="zoom-in"
+        class="bg-gray-900 border border-gray-800 rounded-3xl p-10 shadow-2xl">
+
+        <h1 class="text-5xl font-black text-cyan-400 mb-4">
+            Upload Resume
+        </h1>
+
+        <p class="text-gray-400 mb-10">
+            Upload your PDF resume to start AI analysis.
+        </p>
+
+
+        <form method="POST"
+              enctype="multipart/form-data"
+              class="space-y-8">
+               {% csrf_token %}
+
+            <div>
+
+                <label class="block text-lg mb-3">
+                    Full Name
+                </label>
+
+                <div class="bg-gray-800 p-4 rounded-2xl border border-gray-700">
+                    {{ form.name }}
+                </div>
+
+            </div>
+
+
+            <div>
+
+                <label class="block text-lg mb-3">
+                    Email Address
+                </label>
+
+                <div class="bg-gray-800 p-4 rounded-2xl border border-gray-700">
+                    {{ form.email }}
+                </div>
+
+            </div>
+             <div>
+
+                <label class="block text-lg mb-3">
+                    Resume PDF
+                </label>
+
+                <div class="bg-gray-800 p-4 rounded-2xl border border-gray-700">
+                    {{ form.resume }}
+                </div>
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="w-full bg-cyan-500 hover:bg-cyan-600 py-5 rounded-2xl text-xl font-bold transition duration-300 hover:scale-105 shadow-2xl shadow-cyan-500/30">
+
+                Analyze Resume
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

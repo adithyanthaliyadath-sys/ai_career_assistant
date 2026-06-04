@@ -1,0 +1,82 @@
+{% extends 'assistantapp/base.html' %}
+
+{% block content %}
+
+<div class="space-y-10">
+
+    <div data-aos="fade-up">
+
+        <h1 class="text-6xl font-black text-purple-400 mb-4">
+            Job Recommendations
+        </h1>
+
+        <p class="text-gray-400 text-xl">
+            AI-powered matching based on your resume skills.
+        </p>
+
+    </div>
+
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+        {% for job in jobs %}
+
+        <div
+            data-aos="flip-up"
+            class="bg-gray-900 border border-gray-800 rounded-3xl p-8 hover:-translate-y-2 transition duration-300 shadow-2xl">
+
+            <h2 class="text-3xl font-bold text-cyan-400 mb-4">
+                {{ job.title }}
+            </h2>
+             <p class="text-gray-400 mb-6 leading-relaxed">
+                {{ job.description }}
+            </p>
+
+
+            <div class="flex flex-wrap gap-3 mb-6">
+
+                {% for skill in job.matched_skills %}
+
+                <span class="bg-cyan-500/20 border border-cyan-500 text-cyan-300 px-4 py-2 rounded-full">
+                    {{ skill }}
+                </span>
+
+                {% endfor %}
+
+            </div>
+
+
+            <div class="flex justify-between items-center">
+
+                <span class="text-green-400 font-bold text-xl">
+                    Match Score: {{ job.score }}
+                </span>
+
+                <button class="bg-purple-500 hover:bg-purple-600 px-5 py-3 rounded-xl font-semibold transition duration-300 hover:scale-105">
+                    Apply
+                </button>
+
+            </div>
+</div>
+
+        {% empty %}
+
+        <div class="text-center col-span-2 bg-gray-900 p-10 rounded-3xl border border-gray-800">
+
+            <h2 class="text-3xl font-bold text-red-400 mb-4">
+                No Matching Jobs Found
+            </h2>
+
+            <p class="text-gray-400">
+                Add more technical skills and projects.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}
